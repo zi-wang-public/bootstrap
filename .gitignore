@@ -1,0 +1,10 @@
+# Workstation bootstrap does not store state or logs inside the repository.
+# State, logs, and backups live under ~/.local/state/workstation-bootstrap/.
+# These entries only guard against accidental local scratch files.
+
+*.log
+*.tmp
+*.bak
+.DS_Store
+.idea/
+.vscode/

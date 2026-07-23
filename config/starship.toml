@@ -1,0 +1,60 @@
+# =============================================================================
+# workstation-bootstrap :: Starship prompt configuration
+# =============================================================================
+# Installed as a symlink at ~/.config/starship.toml pointing into the repo.
+# Deliberately conservative so it renders well in any terminal / font on both
+# Ubuntu and macOS. Adjust freely; bootstrap only replaces this file if the
+# symlink is missing or points somewhere else (your edits to the repo file are
+# preserved).
+# =============================================================================
+
+add_newline = true
+command_timeout = 1000
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$python\
+$nodejs\
+$rust\
+$golang\
+$cmd_duration\
+$line_break\
+$character"""
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+[directory]
+truncation_length = 4
+truncate_to_repo = true
+style = "bold cyan"
+
+[git_branch]
+symbol = " "
+style = "bold purple"
+
+[git_status]
+style = "bold yellow"
+
+[cmd_duration]
+min_time = 2000
+format = "took [$duration]($style) "
+style = "bold yellow"
+
+[python]
+symbol = " "
+format = '[$symbol$version]($style) '
+style = "bold green"
+
+[nodejs]
+symbol = " "
+format = '[$symbol$version]($style) '
+
+[rust]
+symbol = " "
+
+[golang]
+symbol = " "

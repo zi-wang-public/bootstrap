@@ -1,0 +1,57 @@
+# =============================================================================
+# workstation-bootstrap :: Git defaults (project-owned)
+# =============================================================================
+# This file is pulled into your configuration via an [include] entry that
+# bootstrap adds to ~/.gitconfig. It contains ONLY non-personal, opinionated
+# defaults owned by this project.
+#
+# It never sets user.name, user.email, signing keys, credential helpers, or
+# any identity/authentication settings. Because your ~/.gitconfig includes this
+# file (rather than being overwritten by it), any of these values you set in
+# your own ~/.gitconfig take precedence and are fully preserved.
+# =============================================================================
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = true
+
+[fetch]
+	prune = true
+	prunetags = true
+
+[push]
+	autoSetupRemote = true
+	followTags = true
+
+[rerere]
+	enabled = true
+
+[merge]
+	conflictstyle = zdiff3
+
+[diff]
+	algorithm = histogram
+	colorMoved = default
+
+[color]
+	ui = auto
+
+[branch]
+	sort = -committerdate
+
+[column]
+	ui = auto
+
+# Improved diff display via delta (installed through Homebrew as git-delta).
+[core]
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	line-numbers = true
+	side-by-side = false
