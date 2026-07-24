@@ -21,6 +21,18 @@ if [ -d "$HOME/.local/bin" ]; then
   export PATH
 fi
 
+# --- Completion system -------------------------------------------------------
+# Initialise zsh completion once (idempotent within a session). -C skips the
+# slow security audit. Enables Tab-completion menus with case-insensitive
+# matching and interactive selection.
+autoload -Uz compinit
+if [ -z "${_WSB_COMPINIT_DONE:-}" ]; then
+  compinit -C
+  _WSB_COMPINIT_DONE=1
+fi
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' menu select
+
 # --- Prompt ------------------------------------------------------------------
 command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 
@@ -32,6 +44,13 @@ command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
 
 # --- Fuzzy finder (key bindings + completion) --------------------------------
 command -v fzf >/dev/null 2>&1 && eval "$(fzf --zsh)" 2>/dev/null
+
+# --- Fish-like inline autosuggestions ----------------------------------------
+# Gray suggestion as you type (from history); press the Right arrow to accept.
+if [ -n "${HOMEBREW_PREFIX:-}" ] && \
+   [ -f "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]; then
+  source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+fi
 
 # --- Safe, non-destructive aliases -------------------------------------------
 # These only affect interactive shells (aliases are not expanded in scripts).
@@ -47,3 +66,12 @@ command -v bat >/dev/null 2>&1 && alias cat='bat --paging=never'
 alias gs='git status'
 alias gd='git diff'
 alias gl='git log --oneline --graph --decorate --all'
+
+# --- Command-line syntax highlighting (must be sourced LAST) ------------------
+# Colours commands as you type (valid = green, unknown = red). Keep this at the
+# end of the block; if you add widget-defining plugins to ~/.zshrc, put them
+# ABOVE this block so highlighting still wraps them.
+if [ -n "${HOMEBREW_PREFIX:-}" ] && \
+   [ -f "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]; then
+  source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi

@@ -33,6 +33,8 @@ brew "tmux"         # terminal multiplexer
 brew "zoxide"       # smarter `cd`
 brew "direnv"       # per-directory environments
 brew "fzf"          # fuzzy finder
+brew "zsh-autosuggestions"      # fish-like inline suggestions (sourced by the zsh block)
+brew "zsh-syntax-highlighting"  # command syntax highlighting (sourced by the zsh block)
 
 # --- Modern CLI replacements & search ---------------------------------------
 brew "ripgrep"      # `rg`

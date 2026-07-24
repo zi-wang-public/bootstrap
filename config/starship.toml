@@ -6,38 +6,39 @@
 # Ubuntu and macOS. Adjust freely; bootstrap only replaces this file if the
 # symlink is missing or points somewhere else (your edits to the repo file are
 # preserved).
+#
+# Single-line layout:  <path> git:(<branch>) <git status> ❯
+# The git segment only appears inside a git repository.
 # =============================================================================
 
 add_newline = true
 command_timeout = 1000
 
-format = """
-$directory\
-$git_branch\
-$git_status\
-$python\
-$nodejs\
-$rust\
-$golang\
-$cmd_duration\
-$line_break\
-$character"""
+# Single-line prompt (no $line_break): directory, git branch, git status,
+# language versions (only shown when relevant), duration, then the ❯ character.
+format = "$directory$git_branch$git_status$python$nodejs$rust$golang$cmd_duration$character"
 
 [character]
 success_symbol = "[❯](bold green)"
 error_symbol = "[❯](bold red)"
 
 [directory]
-truncation_length = 4
-truncate_to_repo = true
+# Show the real path (do not collapse to the repo name), last 5 components.
+truncation_length = 5
+truncate_to_repo = false
 style = "bold cyan"
 
 [git_branch]
-symbol = " "
-style = "bold purple"
+# Render exactly like:  git:(main)
+# Parentheses are escaped (\( \)) because Starship reserves ( ) for conditional
+# groups. "git:(" and ")" are blue, the branch name red (robbyrussell-style).
+symbol = ""
+format = '[git:\(](bold blue)[$branch](bold red)[\)](bold blue) '
 
 [git_status]
+# Compact status flags (e.g. ✗ for changes, ⇡ ahead) after the branch.
 style = "bold yellow"
+format = '([$all_status$ahead_behind]($style) )'
 
 [cmd_duration]
 min_time = 2000
